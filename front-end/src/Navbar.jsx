@@ -10,7 +10,7 @@ const Navbar = ({ user, setUser }) => {
         try {
             if (authResult['code']) {
                 const code = authResult['code'];
-                const resp = await axios.get(`/auth/google?code=${code}`)
+                const resp = await axios.get(`/api/auth/google?code=${code}`)
                 localStorage.setItem('user', JSON.stringify(resp.data));
                 setUser(resp.data);
             }

@@ -17,11 +17,11 @@ function App() {
 
   async function fetchProblems() {
     setLoading(true);
-    const response = await axios.get('/all');
+    const response = await axios.get('/api/all');
 
     try {
       if (user.token) {
-        const statusResponse = await axios.get('/status', {
+        const statusResponse = await axios.get('/api/status', {
           headers: {
             'Authorization': `Bearer ${user.token}`
           }
@@ -33,11 +33,8 @@ function App() {
       }
     }
     catch (error) {
-      if (error.response && error.response.statusResponse == 403) {
-        alert("Please login to view your problem status.");
-        setUser({});
-        localStorage.removeItem('user');
-      }
+      setUser({});
+      localStorage.removeItem('user');
     }
 
 

@@ -37,7 +37,7 @@ function Category({ category, isDone, setIsDone, user }) {
     function toggleDone(problemNo) {
         return async () => {
             try {
-                const response = await axios.post(`/toggle/${problemNo}`, {}, {
+                const response = await axios.post(`/api/toggle/${problemNo}`, {}, {
                     headers: { 'Authorization': `Bearer ${user.token}` }
                 });
 
@@ -48,7 +48,7 @@ function Category({ category, isDone, setIsDone, user }) {
                 })
             }
             catch (error) {
-                if (error.response && error.response.status == 403) {
+                if (error.response && error.response.status == 401) {
                     alert("Please login to record your progress.");
                 }
                 console.error("Error toggling problem status:", error);
