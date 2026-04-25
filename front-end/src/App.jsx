@@ -15,10 +15,11 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || {});
 
-  async function fetchProblems() {
+  async function fetchProblems(fatchAll = true) {
     setLoading(true);
-    const response = await axios.get('/api/all');
+    const fetchUrl = fatchAll ? '/api/all' : '/api/random';
 
+    const response = await axios.get(fetchUrl);
     try {
       if (user.token) {
         const statusResponse = await axios.get('/api/status', {
@@ -44,11 +45,21 @@ function App() {
       //problems: []
     ];
 
-    for (let i = 0; i < response.data.length; i++) {
-      const problem = response.data[i];
-      problemList[problem.cat_id] = problemList[problem.cat_id] || { "cat_id": problem.cat_id, "cat_name": problem.cat_name, "problems": [] };
-      problemList[problem.cat_id].problems.push(problem);
+    if (fatchAll) {
+      for (let i = 0; i < response.data.length; i++) {
+        const problem = response.data[i];
+        problemList[problem.cat_id] = problemList[problem.cat_id] || { "cat_id": problem.cat_id, "cat_name": problem.cat_name, "problems": [] };
+        problemList[problem.cat_id].problems.push(problem);
+      }
     }
+    else {
+      for (let i = 0; i < response.data.length; i++) {
+        const problem = response.data[i];
+        problemList[0] = problemList[0] || { "cat_id": problem.cat_id, "cat_name": 'unknown', "problems": [] };
+        problemList[0].problems.push(problem);
+      }
+    }
+    console.table(problemList);
 
 
     setProblems(problemList);
@@ -57,7 +68,7 @@ function App() {
 
   useEffect(() => {
     (async function () {
-      await fetchProblems();
+      await fetchProblems(true);
     })()
 
   }, [user]);
@@ -93,6 +104,10 @@ function App() {
               <div className='status w-full' style={{ height: '15px' }}>
                 <div className='green' style={{ flex: doneCount }}></div>
                 <div className='remaining' style={{ flex: totalCount - doneCount }}></div>
+              </div>
+              <div className='flex gap-5 self-end'>
+                <button className='btn' onClick={() => { fetchProblems(false) }}>Random</button>
+                <button className='btn' onClick={() => { fetchProblems(true) }}>All</button>
               </div>
             </div>
 

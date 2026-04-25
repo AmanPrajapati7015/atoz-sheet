@@ -1,5 +1,7 @@
 # A-to-Z sheet
 
+deployed using render
+
 ## Live info
 
 - [link](https://www.atozsheet.app)

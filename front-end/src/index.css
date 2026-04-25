@@ -5,11 +5,32 @@
 } */
 @import "tailwindcss";
 
-table, th, td {
-   /* border: 1px solid white;  */
-   /* text-align: start; */
+table,
+th,
+td {
+  /* border: 1px solid white;  */
+  /* text-align: start; */
 }
 
-th, td{
+th,
+td {
   padding: 5px 10px;
+}
+
+div#root {
+  min-height: 100vh;
+  background-color: #202225;
+}
+
+button.btn {
+  padding: 5px;
+  border: 1px solid white;
+  border-radius: 5px;
+  width: 80px;
+}
+
+button.btn:hover {
+  color: #202225;
+  background: white;
+  cursor: pointer;
 }
