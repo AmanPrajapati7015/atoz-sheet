@@ -6,7 +6,7 @@ import './App.css'
 import Category from './Category'
 import Navbar from './Navbar';
 import Stats from './Stats';
-
+import LoadingLink from './assets/loading.gif';
 
 
 function App() {
@@ -63,7 +63,7 @@ function App() {
 
 
     setProblems(problemList);
-    setLoading(false);
+    // setLoading(false);
   }
 
   useEffect(() => {
@@ -92,7 +92,16 @@ function App() {
         <Navbar user={user} setUser={setUser} />
       </GoogleOAuthProvider>
 
-      {loading ? <h1>Loading...</h1> :
+      {loading ? 
+
+
+
+      <div className='bg-[#000000] text-white flex justify-center items-center h-[100vh]'>
+        <img src={LoadingLink} alt="Loading..." />
+      </div> 
+      
+      
+      :
         <div className='bg-[#202225] text-white'>
 
           <div className='hero p-5'>
