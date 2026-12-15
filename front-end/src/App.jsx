@@ -63,7 +63,7 @@ function App() {
 
 
     setProblems(problemList);
-    // setLoading(false);
+    setLoading(false);
   }
 
   useEffect(() => {
